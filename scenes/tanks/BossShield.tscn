@@ -1,0 +1,89 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" uid="uid://tank_main" path="res://scenes/tanks/Tank.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/tanks/BossShield.gd" id="2"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/boss_shield.tres" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_shield_front"]
+albedo_color = Color(0.3, 0.5, 0.8, 0.6)
+transparency = 1
+emission_enabled = true
+emission = Color(0.4, 0.6, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_shield"]
+size = Vector3(2.4, 1.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_flank_L"]
+size = Vector3(0.3, 1.0, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape_flank_R"]
+size = Vector3(0.3, 1.0, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_boss_body"]
+albedo_color = Color(0.5, 0.15, 0.1, 1)
+metallic = 0.7
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.8, 0.2, 0.05, 1)
+emission_energy_multiplier = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_boss_turret"]
+albedo_color = Color(0.6, 0.1, 0.05, 1)
+metallic = 0.8
+roughness = 0.2
+emission_enabled = true
+emission = Color(1, 0.3, 0, 1)
+emission_energy_multiplier = 1.5
+
+[node name="BossShield" instance=ExtResource("1")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("2")
+tank_data = ExtResource("3")
+player_color = Color(1, 0.3, 0, 1)
+difficulty = 2
+detection_range = 25.0
+fire_range = 18.0
+
+[node name="BodyMesh" parent="." index="0"]
+surface_material_override/0 = SubResource("Mat_boss_body")
+
+[node name="Turret" parent="." index="3"]
+surface_material_override/0 = SubResource("Mat_boss_turret")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 1.5
+target_desired_distance = 2.0
+path_max_distance = 50.0
+avoidance_enabled = true
+radius = 2.0
+
+[node name="ShieldMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
+mesh = SubResource("BoxMesh_shield")
+surface_material_override/0 = SubResource("Mat_shield_front")
+
+[node name="FlankHitboxLeft" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitoring = true
+
+[node name="Shape" type="CollisionShape3D" parent="FlankHitboxLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.4, 0)
+shape = SubResource("BoxShape_flank_L")
+
+[node name="FlankHitboxRight" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitoring = true
+
+[node name="Shape" type="CollisionShape3D" parent="FlankHitboxRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.4, 0)
+shape = SubResource("BoxShape_flank_R")
+
+[node name="AuraLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+light_color = Color(1, 0.5, 0.1, 1)
+light_energy = 3.0
+omni_range = 6.0
+omni_attenuation = 1.5

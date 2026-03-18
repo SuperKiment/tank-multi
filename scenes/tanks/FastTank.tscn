@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tanks/Tank.tscn" id="1"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/tank_fast.tres" id="2"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/projectile_standard.tres" id="3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fast_body"]
+size = Vector3(1.2, 0.45, 1.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fast_turret"]
+size = Vector3(0.6, 0.3, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fast_body"]
+size = Vector3(1.2, 0.45, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fast_hitbox"]
+size = Vector3(1.4, 0.6, 2.0)
+
+[node name="FastTank" instance=ExtResource("1")]
+tank_data = ExtResource("2")
+default_projectile = ExtResource("3")
+
+[node name="BodyMesh" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("BoxMesh_fast_body")
+
+[node name="Turret" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.15)
+mesh = SubResource("BoxMesh_fast_turret")
+
+[node name="FirePoint" parent="Turret" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8)
+
+[node name="CollisionShape" parent="." index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("BoxShape3D_fast_body")
+
+[node name="HitboxShape" parent="Hitbox" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_fast_hitbox")
+
+[node name="ExhaustParticles" parent="." index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 1.0)
+amount = 16

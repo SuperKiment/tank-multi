@@ -1,0 +1,128 @@
+[gd_scene load_steps=16 format=3 uid="uid://tank_main"]
+
+[ext_resource type="Script" path="res://scripts/tanks/Tank.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/shaders/tank_cel_base.gdshader" id="2"]
+[ext_resource type="Shader" path="res://assets/shaders/tank_cel.gdshader" id="3"]
+[ext_resource type="Shader" path="res://assets/shaders/damage_flash.gdshader" id="4"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/tank_standard.tres" id="5"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/projectile_standard.tres" id="6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.6, 0.6, 2.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(1.6, 0.6, 2.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_turret"]
+size = Vector3(0.8, 0.4, 1.6)
+
+[sub_resource type="ShaderMaterial" id="Mat_cel_body"]
+shader = ExtResource("2")
+shader_parameter/base_color = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/team_color_tint = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.15, 0.15, 0.2, 1)
+shader_parameter/mid_color = Color(0.4, 0.4, 0.45, 1)
+shader_parameter/highlight_color = Color(0.9, 0.9, 0.95, 1)
+shader_parameter/flash_intensity = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/alpha = 1.0
+shader_parameter/emp_active = 0.0
+shader_parameter/blink_intensity = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_outline_body"]
+shader = ExtResource("3")
+shader_parameter/outline_width = 0.03
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_damage_flash"]
+render_priority = 1
+shader = ExtResource("4")
+shader_parameter/base_color = Color(0.5, 0.5, 0.5, 0)
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_intensity = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hitbox"]
+size = Vector3(1.8, 0.8, 2.6)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleMat_exhaust"]
+direction = Vector3(0, 0.5, 1)
+spread = 15.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+scale_min = 0.2
+scale_max = 0.5
+color = Color(0.5, 0.5, 0.5, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shield"]
+size = Vector3(2.2, 1.2, 2.8)
+
+[node name="Tank" type="CharacterBody3D"]
+script = ExtResource("1")
+tank_data = ExtResource("5")
+default_projectile = ExtResource("6")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("BoxMesh_body")
+surface_material_override/0 = SubResource("Mat_cel_body")
+
+[node name="BodyOutline" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("BoxMesh_body")
+surface_material_override/0 = SubResource("Mat_outline_body")
+
+[node name="BodyFlashOverlay" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+mesh = SubResource("BoxMesh_body")
+surface_material_override/0 = SubResource("Mat_damage_flash")
+
+[node name="Turret" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.2)
+mesh = SubResource("BoxMesh_turret")
+surface_material_override/0 = SubResource("Mat_cel_body")
+
+[node name="TurretOutline" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.2)
+mesh = SubResource("BoxMesh_turret")
+surface_material_override/0 = SubResource("Mat_outline_body")
+
+[node name="TurretFlashOverlay" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.2)
+mesh = SubResource("BoxMesh_turret")
+surface_material_override/0 = SubResource("Mat_damage_flash")
+
+[node name="FirePoint" type="Node3D" parent="Turret"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.0)
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="Hitbox" type="Area3D" parent="."]
+
+[node name="HitboxShape" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_hitbox")
+
+[node name="ExhaustParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 1.3)
+emitting = false
+amount = 12
+process_material = SubResource("ParticleMat_exhaust")
+lifetime = 0.6
+
+[node name="EngineAudio" type="AudioStreamPlayer3D" parent="."]
+bus = &"SFX"
+autoplay = false
+max_distance = 40.0
+attenuation_model = 1
+unit_size = 5.0
+
+[node name="ShieldVisual" type="Node3D" parent="."]
+visible = false
+
+[node name="ShieldMesh" type="MeshInstance3D" parent="ShieldVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("BoxMesh_shield")
+transparency = 0.7

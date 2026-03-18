@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/structures/Base.gd" id="1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+size = Vector3(3.0, 2.0, 3.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_base"]
+albedo_color = Color(0.4, 0.45, 0.5, 1)
+metallic = 0.6
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.2, 0.3, 0.5, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_base"]
+size = Vector3(3.0, 2.0, 3.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bar_bg"]
+size = Vector3(2.5, 0.15, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bar_bg"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bar_fill"]
+size = Vector3(2.5, 0.12, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bar_fill"]
+albedo_color = Color(0, 1, 0, 1)
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+emission_energy_multiplier = 1.5
+
+[node name="Base" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+mesh = SubResource("BoxMesh_base")
+surface_material_override/0 = SubResource("Mat_base")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("BoxShape3D_base")
+
+[node name="HealthBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("BoxMesh_bar_bg")
+surface_material_override/0 = SubResource("Mat_bar_bg")
+
+[node name="Fill" type="MeshInstance3D" parent="HealthBar"]
+mesh = SubResource("BoxMesh_bar_fill")
+surface_material_override/0 = SubResource("Mat_bar_fill")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+light_color = Color(0.3, 0.5, 1, 1)
+light_energy = 2.0
+omni_range = 6.0
+omni_attenuation = 1.5

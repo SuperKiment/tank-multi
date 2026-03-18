@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/projectiles/Projectile.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/projectiles/Mine.gd" id="2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mine"]
+top_radius = 0.3
+bottom_radius = 0.35
+height = 0.12
+radial_segments = 12
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mine"]
+radius = 0.35
+height = 0.12
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mine_det"]
+radius = 1.2
+
+[node name="Mine" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Mesh" parent="." index="0"]
+mesh = SubResource("CylinderMesh_mine")
+
+[node name="CollisionShape" parent="." index="1"]
+shape = SubResource("CylinderShape3D_mine")
+
+[node name="Detection" parent="." index="2"]
+collision_mask = 2
+
+[node name="DetectionShape" parent="Detection" index="0"]
+shape = SubResource("SphereShape3D_mine_det")
+
+[node name="Trail" parent="." index="3"]
+emitting = false
+
+[node name="Light" parent="." index="4"]
+light_color = Color(1, 0.2, 0.2, 1)
+light_energy = 0.6
+omni_range = 1.5

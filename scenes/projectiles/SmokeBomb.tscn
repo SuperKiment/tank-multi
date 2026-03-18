@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/projectiles/Projectile.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/projectiles/SmokeBomb.gd" id="2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_smoke"]
+radius = 0.15
+height = 0.3
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_smoke"]
+radius = 0.15
+
+[node name="SmokeBomb" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Mesh" parent="." index="0"]
+mesh = SubResource("SphereMesh_smoke")
+
+[node name="CollisionShape" parent="." index="1"]
+shape = SubResource("SphereShape3D_smoke")
+
+[node name="Light" parent="." index="4"]
+light_color = Color(0.7, 0.7, 0.7, 1)
+light_energy = 1.0
+omni_range = 2.0
+
+[node name="Trail" parent="." index="3"]
+amount = 15
+lifetime = 0.4

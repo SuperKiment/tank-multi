@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/projectiles/Projectile.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/projectiles/Grenade.gd" id="2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_grenade"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_grenade"]
+radius = 0.18
+
+[node name="Grenade" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Mesh" parent="." index="0"]
+mesh = SubResource("SphereMesh_grenade")
+
+[node name="CollisionShape" parent="." index="1"]
+shape = SubResource("SphereShape3D_grenade")
+
+[node name="Light" parent="." index="4"]
+light_color = Color(1, 0.5, 0.1, 1)
+omni_range = 2.0
+
+[node name="Trail" parent="." index="3"]
+amount = 10
+lifetime = 0.3

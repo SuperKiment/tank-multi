@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/projectiles/Projectile.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/projectiles/GuidedMissile.gd" id="2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_missile"]
+size = Vector3(0.1, 0.1, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_missile"]
+size = Vector3(0.1, 0.1, 0.35)
+
+[node name="GuidedMissile" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Mesh" parent="." index="0"]
+mesh = SubResource("BoxMesh_missile")
+
+[node name="CollisionShape" parent="." index="1"]
+shape = SubResource("BoxShape3D_missile")
+
+[node name="Light" parent="." index="4"]
+light_energy = 2.5
+omni_range = 4.5
+
+[node name="Trail" parent="." index="3"]
+amount = 40
+lifetime = 0.6

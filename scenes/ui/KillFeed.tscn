@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/KillFeed.gd" id="1"]
+
+[node name="KillFeed" type="CanvasLayer"]
+layer = 10
+
+[node name="KillFeedContainer" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 250.0
+grow_horizontal = 0
+theme_override_constants/separation = 4
+script = ExtResource("1")

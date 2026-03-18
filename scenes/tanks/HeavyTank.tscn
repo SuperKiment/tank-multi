@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tanks/Tank.tscn" id="1"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/tank_heavy.tres" id="2"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/projectile_standard.tres" id="3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_heavy_body"]
+size = Vector3(2.0, 0.7, 2.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_heavy_turret"]
+size = Vector3(1.0, 0.5, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_heavy_body"]
+size = Vector3(2.0, 0.7, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_heavy_hitbox"]
+size = Vector3(2.2, 0.9, 3.0)
+
+[node name="HeavyTank" instance=ExtResource("1")]
+tank_data = ExtResource("2")
+default_projectile = ExtResource("3")
+
+[node name="BodyMesh" parent="." index="0"]
+mesh = SubResource("BoxMesh_heavy_body")
+
+[node name="Turret" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.2)
+mesh = SubResource("BoxMesh_heavy_turret")
+
+[node name="CollisionShape" parent="." index="6"]
+shape = SubResource("BoxShape3D_heavy_body")
+
+[node name="HitboxShape" parent="Hitbox" index="0"]
+shape = SubResource("BoxShape3D_heavy_hitbox")
+
+[node name="ExhaustParticles" parent="." index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 1.5)

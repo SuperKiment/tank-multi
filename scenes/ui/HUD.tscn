@@ -1,0 +1,206 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PlayerPanel.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/KillFeed.gd" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="SB_boss_bg"]
+bg_color = Color(0.15, 0.15, 0.15, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="SB_boss_fill"]
+bg_color = Color(0.8, 0.1, 0.1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="SB_minimap_panel"]
+bg_color = Color(0.02, 0.02, 0.05, 0.8)
+border_color = Color(0.4, 0.4, 0.5, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="ViewportTexture" id="ViewportTex_minimap"]
+viewport_path = NodePath("MinimapContainer/MinimapViewport")
+
+[node name="HUD" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1")
+
+; --- Player Panels (4 corners) ---
+
+[node name="PanelBL" parent="." instance=ExtResource("2")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -160.0
+offset_right = 220.0
+offset_bottom = -10.0
+grow_vertical = 0
+
+[node name="PanelBR" parent="." instance=ExtResource("2")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -160.0
+offset_right = -220.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="PanelTL" parent="." instance=ExtResource("2")]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 220.0
+offset_bottom = 170.0
+
+[node name="PanelTR" parent="." instance=ExtResource("2")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -430.0
+offset_top = 10.0
+offset_right = -220.0
+offset_bottom = 170.0
+grow_horizontal = 0
+
+; --- Timer (top center) ---
+
+[node name="TimerLabel" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 10.0
+offset_right = 60.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+; --- Objective (below timer) ---
+
+[node name="ObjectiveLabel" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 48.0
+offset_right = 150.0
+offset_bottom = 72.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+; --- Boss HP bar (top center, below objective) ---
+
+[node name="BossHPBar" type="ProgressBar" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 78.0
+offset_right = 200.0
+offset_bottom = 102.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("SB_boss_bg")
+theme_override_styles/fill = SubResource("SB_boss_fill")
+max_value = 400.0
+value = 400.0
+show_percentage = false
+
+[node name="BossHPLabel" type="Label" parent="BossHPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "400 / 400"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+; --- Kill Feed (right side, top third) ---
+
+[node name="KillFeedContainer" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 250.0
+grow_horizontal = 0
+theme_override_constants/separation = 4
+script = ExtResource("3")
+
+; --- Minimap (bottom-right) ---
+
+[node name="MinimapContainer" type="PanelContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -220.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("SB_minimap_panel")
+
+[node name="MinimapViewport" type="SubViewport" parent="MinimapContainer"]
+transparent_bg = true
+size = Vector2i(200, 200)
+render_target_update_mode = 3
+
+[node name="MinimapCamera" type="Camera3D" parent="MinimapContainer/MinimapViewport"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 30, 0)
+projection = 1
+size = 40.0
+near = 0.5
+far = 100.0
+
+[node name="MinimapRect" type="TextureRect" parent="MinimapContainer"]
+layout_mode = 2
+texture = SubResource("ViewportTex_minimap")
+expand_mode = 1
+stretch_mode = 5
+
+; --- Announcement (center screen) ---
+
+[node name="AnnouncementLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -40.0
+offset_right = 300.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+modulate = Color(1, 1, 1, 0)
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1

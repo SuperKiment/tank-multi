@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" uid="uid://tank_main" path="res://scenes/tanks/Tank.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/tanks/BossArtillery.gd" id="2"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/boss_artillery.tres" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_boss_body"]
+albedo_color = Color(0.25, 0.3, 0.2, 1)
+metallic = 0.8
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.4, 0.5, 0.1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_boss_turret"]
+albedo_color = Color(0.3, 0.35, 0.15, 1)
+metallic = 0.9
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.6, 0.7, 0.1, 1)
+emission_energy_multiplier = 1.5
+
+[node name="BossArtillery" instance=ExtResource("1")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
+script = ExtResource("2")
+tank_data = ExtResource("3")
+player_color = Color(0.6, 0.7, 0.1, 1)
+difficulty = 2
+detection_range = 30.0
+fire_range = 25.0
+
+[node name="BodyMesh" parent="." index="0"]
+surface_material_override/0 = SubResource("Mat_boss_body")
+
+[node name="Turret" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.2)
+surface_material_override/0 = SubResource("Mat_boss_turret")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 2.0
+target_desired_distance = 3.0
+path_max_distance = 50.0
+avoidance_enabled = true
+radius = 2.5
+
+[node name="AuraLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(0.6, 0.7, 0.1, 1)
+light_energy = 2.5
+omni_range = 7.0
+omni_attenuation = 1.5

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TankData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/TankData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+tank_type = 0
+max_hp = 100.0
+move_speed = 5.0
+rotation_speed = 2.5
+fire_rate = 1.5

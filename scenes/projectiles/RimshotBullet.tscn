@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/projectiles/Projectile.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/projectiles/RimshotBullet.gd" id="2"]
+
+[node name="RimshotBullet" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Light" parent="." index="4"]
+light_color = Color(0.2, 0.8, 1, 1)
+
+[node name="Trail" parent="." index="3"]
+amount = 25
+lifetime = 0.5

@@ -1,0 +1,305 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/Lobby.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="SB_slot"]
+bg_color = Color(0.08, 0.08, 0.12, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[node name="Lobby" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1")
+
+; =================================================================
+; Background
+; =================================================================
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.08, 1)
+
+; =================================================================
+; Title
+; =================================================================
+
+[node name="TitleLabel" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "TANK MULTI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+; =================================================================
+; TabContainer (3 onglets)
+; =================================================================
+
+[node name="TabContainer" type="TabContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 80.0
+offset_right = -40.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+; =================================================================
+; Onglet 1 — Connexion
+; =================================================================
+
+[node name="Connexion" type="VBoxContainer" parent="TabContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="InstructionLabel" type="Label" parent="TabContainer/Connexion"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Connectez vos manettes et appuyez sur Start (ou Entrée pour le clavier)"
+horizontal_alignment = 1
+
+[node name="SlotsContainer" type="HBoxContainer" parent="TabContainer/Connexion"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+; --- Slot 0 ---
+[node name="Slot0" type="PanelContainer" parent="TabContainer/Connexion/SlotsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 180)
+theme_override_styles/panel = SubResource("SB_slot")
+
+[node name="VBox" type="VBoxContainer" parent="TabContainer/Connexion/SlotsContainer/Slot0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="TabContainer/Connexion/SlotsContainer/Slot0/VBox"]
+layout_mode = 2
+text = "Appuyez sur Start"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="TabContainer/Connexion/SlotsContainer/Slot0/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+color = Color(0.2, 0.2, 0.2, 0.5)
+
+[node name="TankOption" type="OptionButton" parent="TabContainer/Connexion/SlotsContainer/Slot0/VBox"]
+visible = false
+layout_mode = 2
+focus_mode = 2
+
+; --- Slot 1 ---
+[node name="Slot1" type="PanelContainer" parent="TabContainer/Connexion/SlotsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 180)
+theme_override_styles/panel = SubResource("SB_slot")
+
+[node name="VBox" type="VBoxContainer" parent="TabContainer/Connexion/SlotsContainer/Slot1"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="TabContainer/Connexion/SlotsContainer/Slot1/VBox"]
+layout_mode = 2
+text = "Appuyez sur Start"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="TabContainer/Connexion/SlotsContainer/Slot1/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+color = Color(0.2, 0.2, 0.2, 0.5)
+
+[node name="TankOption" type="OptionButton" parent="TabContainer/Connexion/SlotsContainer/Slot1/VBox"]
+visible = false
+layout_mode = 2
+focus_mode = 2
+
+; --- Slot 2 ---
+[node name="Slot2" type="PanelContainer" parent="TabContainer/Connexion/SlotsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 180)
+theme_override_styles/panel = SubResource("SB_slot")
+
+[node name="VBox" type="VBoxContainer" parent="TabContainer/Connexion/SlotsContainer/Slot2"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="TabContainer/Connexion/SlotsContainer/Slot2/VBox"]
+layout_mode = 2
+text = "Appuyez sur Start"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="TabContainer/Connexion/SlotsContainer/Slot2/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+color = Color(0.2, 0.2, 0.2, 0.5)
+
+[node name="TankOption" type="OptionButton" parent="TabContainer/Connexion/SlotsContainer/Slot2/VBox"]
+visible = false
+layout_mode = 2
+focus_mode = 2
+
+; --- Slot 3 ---
+[node name="Slot3" type="PanelContainer" parent="TabContainer/Connexion/SlotsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 180)
+theme_override_styles/panel = SubResource("SB_slot")
+
+[node name="VBox" type="VBoxContainer" parent="TabContainer/Connexion/SlotsContainer/Slot3"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="TabContainer/Connexion/SlotsContainer/Slot3/VBox"]
+layout_mode = 2
+text = "Appuyez sur Start"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="TabContainer/Connexion/SlotsContainer/Slot3/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+color = Color(0.2, 0.2, 0.2, 0.5)
+
+[node name="TankOption" type="OptionButton" parent="TabContainer/Connexion/SlotsContainer/Slot3/VBox"]
+visible = false
+layout_mode = 2
+focus_mode = 2
+
+; --- Start Button ---
+[node name="StartButton" type="Button" parent="TabContainer/Connexion"]
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+size_flags_horizontal = 4
+focus_mode = 2
+disabled = true
+text = "Démarrer"
+
+; =================================================================
+; Onglet 2 — Mode de jeu
+; =================================================================
+
+[node name="Mode" type="VBoxContainer" parent="TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ModeTitle" type="Label" parent="TabContainer/Mode"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Sélectionnez un mode de jeu"
+horizontal_alignment = 1
+
+[node name="ModeGrid" type="GridContainer" parent="TabContainer/Mode"]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 5
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="ModeDescription" type="Label" parent="TabContainer/Mode"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="OptionsBox" type="HBoxContainer" parent="TabContainer/Mode"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="ScoreLimitLabel" type="Label" parent="TabContainer/Mode/OptionsBox"]
+layout_mode = 2
+text = "Score limite :"
+
+[node name="ScoreLimitSpin" type="SpinBox" parent="TabContainer/Mode/OptionsBox"]
+layout_mode = 2
+min_value = 1.0
+max_value = 50.0
+value = 10.0
+
+[node name="TimeLimitLabel" type="Label" parent="TabContainer/Mode/OptionsBox"]
+layout_mode = 2
+text = "Temps (s) :"
+
+[node name="TimeLimitSpin" type="SpinBox" parent="TabContainer/Mode/OptionsBox"]
+layout_mode = 2
+min_value = 60.0
+max_value = 600.0
+step = 30.0
+value = 300.0
+
+[node name="TeamsLabel" type="Label" parent="TabContainer/Mode/OptionsBox"]
+layout_mode = 2
+text = "Équipes :"
+
+[node name="TeamsOption" type="OptionButton" parent="TabContainer/Mode/OptionsBox"]
+layout_mode = 2
+focus_mode = 2
+
+[node name="ModeConfirmButton" type="Button" parent="TabContainer/Mode"]
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+size_flags_horizontal = 4
+focus_mode = 2
+text = "Suivant →"
+
+; =================================================================
+; Onglet 3 — Sélection map
+; =================================================================
+
+[node name="Map" type="VBoxContainer" parent="TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MapTitle" type="Label" parent="TabContainer/Map"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Sélectionnez une carte"
+horizontal_alignment = 1
+
+[node name="MapsContainer" type="HBoxContainer" parent="TabContainer/Map"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="ButtonRow" type="HBoxContainer" parent="TabContainer/Map"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="RandomButton" type="Button" parent="TabContainer/Map/ButtonRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 50)
+focus_mode = 2
+text = "Aléatoire"
+
+[node name="LaunchButton" type="Button" parent="TabContainer/Map/ButtonRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 50)
+focus_mode = 2
+text = "Lancer !"

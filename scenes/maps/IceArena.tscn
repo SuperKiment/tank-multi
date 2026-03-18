@@ -1,0 +1,275 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/IceArena.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/map_gimmicks/ShrinkingZone.gd" id="2"]
+[ext_resource type="Shader" path="res://assets/shaders/ice_block.gdshader" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/DynamicCamera.tscn" id="cam_1"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor_ice"]
+albedo_color = Color(0.7, 0.85, 0.95, 0.9)
+metallic = 0.1
+roughness = 0.05
+transparency = 1
+emission_enabled = true
+emission = Color(0.5, 0.7, 0.9, 1)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape_floor"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="PhysicsMaterial" id="PhysMat_ice"]
+friction = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(40, 2.5, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_wall_ice"]
+shader = ExtResource("3")
+shader_parameter/ice_color = Color(0.6, 0.85, 0.95, 0.5)
+shader_parameter/inner_color = Color(0.3, 0.6, 0.9, 0.3)
+shader_parameter/fresnel_power = 3.0
+shader_parameter/crack_density = 4.0
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_NS"]
+size = Vector3(40, 2.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_EW"]
+size = Vector3(1, 2.5, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ice_block"]
+size = Vector3(3, 2, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ice_block"]
+size = Vector3(3, 2, 3)
+
+[sub_resource type="NavigationMesh" id="NavMesh_ice"]
+vertices = PackedVector3Array(-20, 0, -20, -20, 0, 20, 20, 0, 20, 20, 0, -20)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+agent_radius = 1.0
+agent_height = 1.5
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.1, 0.15, 0.3, 1)
+sky_horizon_color = Color(0.4, 0.55, 0.7, 1)
+ground_bottom_color = Color(0.6, 0.75, 0.85, 1)
+ground_horizon_color = Color(0.5, 0.65, 0.8, 1)
+
+[sub_resource type="Sky" id="Sky_ice"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env_ice"]
+background_mode = 2
+sky = SubResource("Sky_ice")
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.6, 0.75, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+ssr_enabled = true
+ssao_enabled = true
+
+[node name="IceArena" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_ice")
+
+[node name="DirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 15, 0)
+light_color = Color(0.85, 0.9, 1, 1)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="IceFloor" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+physics_material_override = SubResource("PhysMat_ice")
+
+[node name="Mesh" type="MeshInstance3D" parent="IceFloor"]
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("Mat_floor_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="IceFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape_floor")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="WallN" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -20)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallN"]
+mesh = SubResource("BoxMesh_wall")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="Walls/WallN"]
+shape = SubResource("BoxShape_wall_NS")
+
+[node name="WallS" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 20)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallS"]
+mesh = SubResource("BoxMesh_wall")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="Walls/WallS"]
+shape = SubResource("BoxShape_wall_NS")
+
+[node name="WallE" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.25, 0)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallE"]
+mesh = SubResource("BoxMesh_wall")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="Walls/WallE"]
+shape = SubResource("BoxShape_wall_EW")
+
+[node name="WallW" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.25, 0)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallW"]
+mesh = SubResource("BoxMesh_wall")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="Walls/WallW"]
+shape = SubResource("BoxShape_wall_EW")
+
+[node name="IceBlocks" type="Node3D" parent="."]
+
+[node name="Block1" type="StaticBody3D" parent="IceBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, -5)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="IceBlocks/Block1"]
+mesh = SubResource("BoxMesh_ice_block")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="IceBlocks/Block1"]
+shape = SubResource("BoxShape_ice_block")
+
+[node name="Block2" type="StaticBody3D" parent="IceBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 5)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="IceBlocks/Block2"]
+mesh = SubResource("BoxMesh_ice_block")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="IceBlocks/Block2"]
+shape = SubResource("BoxShape_ice_block")
+
+[node name="Block3" type="StaticBody3D" parent="IceBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -8)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="IceBlocks/Block3"]
+mesh = SubResource("BoxMesh_ice_block")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="IceBlocks/Block3"]
+shape = SubResource("BoxShape_ice_block")
+
+[node name="Block4" type="StaticBody3D" parent="IceBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 8)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="IceBlocks/Block4"]
+mesh = SubResource("BoxMesh_ice_block")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="IceBlocks/Block4"]
+shape = SubResource("BoxShape_ice_block")
+
+[node name="Block5" type="StaticBody3D" parent="IceBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1, 0)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="IceBlocks/Block5"]
+mesh = SubResource("BoxMesh_ice_block")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="IceBlocks/Block5"]
+shape = SubResource("BoxShape_ice_block")
+
+[node name="Block6" type="StaticBody3D" parent="IceBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, 0)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="IceBlocks/Block6"]
+mesh = SubResource("BoxMesh_ice_block")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="IceBlocks/Block6"]
+shape = SubResource("BoxShape_ice_block")
+
+[node name="Block7" type="StaticBody3D" parent="IceBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="IceBlocks/Block7"]
+mesh = SubResource("BoxMesh_ice_block")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="IceBlocks/Block7"]
+shape = SubResource("BoxShape_ice_block")
+
+[node name="Block8" type="StaticBody3D" parent="IceBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 12)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="IceBlocks/Block8"]
+mesh = SubResource("BoxMesh_ice_block")
+material_override = SubResource("Mat_wall_ice")
+
+[node name="Shape" type="CollisionShape3D" parent="IceBlocks/Block8"]
+shape = SubResource("BoxShape_ice_block")
+
+[node name="ShrinkingZone" type="Node3D" parent="."]
+visible = false
+script = ExtResource("2")
+initial_radius = 20.0
+minimum_radius = 4.0
+shrink_speed = 0.8
+shrink_interval = 15.0
+shrink_duration = 8.0
+damage_per_second = 12.0
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavMesh_ice")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spawn1" type="Node3D" parent="SpawnPoints" groups=["spawn_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -14)
+
+[node name="Spawn2" type="Node3D" parent="SpawnPoints" groups=["spawn_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -14)
+
+[node name="Spawn3" type="Node3D" parent="SpawnPoints" groups=["spawn_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 14)
+
+[node name="Spawn4" type="Node3D" parent="SpawnPoints" groups=["spawn_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 14)
+
+[node name="PickupSpawns" type="Node3D" parent="."]
+
+[node name="Pickup1" type="Node3D" parent="PickupSpawns" groups=["pickup_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Pickup2" type="Node3D" parent="PickupSpawns" groups=["pickup_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.5, 0)
+
+[node name="Pickup3" type="Node3D" parent="PickupSpawns" groups=["pickup_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, 0)
+
+[node name="Pickup4" type="Node3D" parent="PickupSpawns" groups=["pickup_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+
+[node name="DynamicCamera" parent="." instance=ExtResource("cam_1")]

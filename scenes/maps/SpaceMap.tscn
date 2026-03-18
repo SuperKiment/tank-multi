@@ -1,0 +1,248 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/SpaceMap.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/maps/Asteroid.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/DynamicCamera.tscn" id="cam_1"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor_space"]
+albedo_color = Color(0.05, 0.05, 0.08, 1)
+metallic = 0.3
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.02, 0.02, 0.05, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="BoxShape3D" id="BoxShape_floor"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="SphereMesh" id="SphereMesh_asteroid"]
+radius = 1.5
+height = 3.0
+radial_segments = 8
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="Mat_asteroid"]
+albedo_color = Color(0.3, 0.28, 0.25, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.15, 0.12, 0.1, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="SphereShape3D" id="SphereShape_asteroid"]
+radius = 1.5
+
+[sub_resource type="SphereShape3D" id="SphereShape_hitbox"]
+radius = 1.8
+
+[sub_resource type="NavigationMesh" id="NavMesh_space"]
+vertices = PackedVector3Array(-20, 0, -20, -20, 0, 20, 20, 0, 20, 20, 0, -20)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+agent_radius = 1.0
+agent_height = 1.5
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.0, 0.0, 0.02, 1)
+sky_horizon_color = Color(0.02, 0.02, 0.05, 1)
+ground_bottom_color = Color(0.0, 0.0, 0.01, 1)
+ground_horizon_color = Color(0.01, 0.01, 0.03, 1)
+
+[sub_resource type="Sky" id="Sky_space"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env_space"]
+background_mode = 2
+sky = SubResource("Sky_space")
+ambient_light_source = 2
+ambient_light_color = Color(0.08, 0.08, 0.12, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.3
+
+[node name="SpaceMap" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_space")
+
+[node name="DirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 15, 0)
+light_color = Color(0.7, 0.75, 1, 1)
+light_energy = 0.6
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("Mat_floor_space")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape_floor")
+
+[node name="Asteroids" type="Node3D" parent="."]
+
+[node name="Asteroid1" type="StaticBody3D" parent="Asteroids"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5, -6)
+collision_layer = 1
+script = ExtResource("2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Asteroids/Asteroid1"]
+mesh = SubResource("SphereMesh_asteroid")
+material_override = SubResource("Mat_asteroid")
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid1"]
+shape = SubResource("SphereShape_asteroid")
+
+[node name="Hitbox" type="Area3D" parent="Asteroids/Asteroid1"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid1/Hitbox"]
+shape = SubResource("SphereShape_hitbox")
+
+[node name="Asteroid2" type="StaticBody3D" parent="Asteroids"]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 7, 1.5, 4)
+collision_layer = 1
+script = ExtResource("2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Asteroids/Asteroid2"]
+mesh = SubResource("SphereMesh_asteroid")
+material_override = SubResource("Mat_asteroid")
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid2"]
+shape = SubResource("SphereShape_asteroid")
+
+[node name="Hitbox" type="Area3D" parent="Asteroids/Asteroid2"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid2/Hitbox"]
+shape = SubResource("SphereShape_hitbox")
+
+[node name="Asteroid3" type="StaticBody3D" parent="Asteroids"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.5, 10)
+collision_layer = 1
+script = ExtResource("2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Asteroids/Asteroid3"]
+mesh = SubResource("SphereMesh_asteroid")
+material_override = SubResource("Mat_asteroid")
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid3"]
+shape = SubResource("SphereShape_asteroid")
+
+[node name="Hitbox" type="Area3D" parent="Asteroids/Asteroid3"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid3/Hitbox"]
+shape = SubResource("SphereShape_hitbox")
+
+[node name="Asteroid4" type="StaticBody3D" parent="Asteroids"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -3, 1.5, -12)
+collision_layer = 1
+script = ExtResource("2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Asteroids/Asteroid4"]
+mesh = SubResource("SphereMesh_asteroid")
+material_override = SubResource("Mat_asteroid")
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid4"]
+shape = SubResource("SphereShape_asteroid")
+
+[node name="Hitbox" type="Area3D" parent="Asteroids/Asteroid4"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid4/Hitbox"]
+shape = SubResource("SphereShape_hitbox")
+
+[node name="Asteroid5" type="StaticBody3D" parent="Asteroids"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 12, 1.5, -10)
+collision_layer = 1
+script = ExtResource("2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Asteroids/Asteroid5"]
+mesh = SubResource("SphereMesh_asteroid")
+material_override = SubResource("Mat_asteroid")
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid5"]
+shape = SubResource("SphereShape_asteroid")
+
+[node name="Hitbox" type="Area3D" parent="Asteroids/Asteroid5"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid5/Hitbox"]
+shape = SubResource("SphereShape_hitbox")
+
+[node name="Asteroid6" type="StaticBody3D" parent="Asteroids"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.5, 8)
+collision_layer = 1
+script = ExtResource("2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Asteroids/Asteroid6"]
+mesh = SubResource("SphereMesh_asteroid")
+material_override = SubResource("Mat_asteroid")
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid6"]
+shape = SubResource("SphereShape_asteroid")
+
+[node name="Hitbox" type="Area3D" parent="Asteroids/Asteroid6"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Asteroids/Asteroid6/Hitbox"]
+shape = SubResource("SphereShape_hitbox")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavMesh_space")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spawn1" type="Node3D" parent="SpawnPoints" groups=["spawn_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -12)
+
+[node name="Spawn2" type="Node3D" parent="SpawnPoints" groups=["spawn_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -12)
+
+[node name="Spawn3" type="Node3D" parent="SpawnPoints" groups=["spawn_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 12)
+
+[node name="Spawn4" type="Node3D" parent="SpawnPoints" groups=["spawn_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 12)
+
+[node name="PickupSpawns" type="Node3D" parent="."]
+
+[node name="Pickup1" type="Node3D" parent="PickupSpawns" groups=["pickup_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Pickup2" type="Node3D" parent="PickupSpawns" groups=["pickup_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 5)
+
+[node name="Pickup3" type="Node3D" parent="PickupSpawns" groups=["pickup_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5, -5)
+
+[node name="Pickup4" type="Node3D" parent="PickupSpawns" groups=["pickup_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 15)
+
+[node name="StarLight1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, -15)
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 1.5
+omni_range = 12.0
+
+[node name="StarLight2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, 15)
+light_color = Color(1, 0.8, 0.6, 1)
+light_energy = 1.2
+omni_range = 10.0
+
+[node name="DynamicCamera" parent="." instance=ExtResource("cam_1")]

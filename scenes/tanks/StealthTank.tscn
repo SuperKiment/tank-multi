@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tanks/Tank.tscn" id="1"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/tank_stealth.tres" id="2"]
+[ext_resource type="Resource" path="res://scripts/resources/instances/projectile_standard.tres" id="3"]
+[ext_resource type="Shader" path="res://assets/shaders/invisibility.gdshader" id="4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_stealth_body"]
+render_priority = 0
+shader = ExtResource("4")
+shader_parameter/visibility_amount = 0.1
+shader_parameter/base_color = Color(0.15, 0.22, 0.18, 1)
+shader_parameter/team_color_tint = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.15, 0.15, 0.2, 1)
+shader_parameter/mid_color = Color(0.4, 0.4, 0.45, 1)
+shader_parameter/highlight_color = Color(0.9, 0.9, 0.95, 1)
+shader_parameter/flash_intensity = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/emp_active = 0.0
+shader_parameter/blink_intensity = 0.0
+shader_parameter/refraction_strength = 0.04
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_stealth_turret"]
+render_priority = 0
+shader = ExtResource("4")
+shader_parameter/visibility_amount = 0.1
+shader_parameter/base_color = Color(0.12, 0.2, 0.15, 1)
+shader_parameter/team_color_tint = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.15, 0.15, 0.2, 1)
+shader_parameter/mid_color = Color(0.4, 0.4, 0.45, 1)
+shader_parameter/highlight_color = Color(0.9, 0.9, 0.95, 1)
+shader_parameter/flash_intensity = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/emp_active = 0.0
+shader_parameter/blink_intensity = 0.0
+shader_parameter/refraction_strength = 0.04
+
+[node name="StealthTank" instance=ExtResource("1")]
+tank_data = ExtResource("2")
+default_projectile = ExtResource("3")
+
+[node name="BodyMesh" parent="." index="0"]
+material_override = SubResource("ShaderMat_stealth_body")
+
+[node name="Turret" parent="." index="3"]
+material_override = SubResource("ShaderMat_stealth_turret")
+
+[node name="ExhaustParticles" parent="." index="8"]
+emitting = false

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ProjectileData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ProjectileData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+speed = 18.0
+damage = 40.0
+bounce_count = 0
+explodes_on_impact = true
+explosion_radius = 1.6
+lifetime = 5.0
+guided = true
+trail_color = Color(1, 0.2, 0.2, 1)

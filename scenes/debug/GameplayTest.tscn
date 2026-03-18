@@ -1,0 +1,274 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/debug/GameplayTest.gd" id="1"]
+
+[node name="GameplayTest" type="CanvasLayer"]
+layer = 99
+script = ExtResource("1")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabContainer" type="TabContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="Stats" type="MarginContainer" parent="Panel/TabContainer"]
+layout_mode = 2
+
+[node name="StatsLabel" type="Label" parent="Panel/TabContainer/Stats"]
+layout_mode = 2
+text = "FPS: --
+Nodes: --
+Objects: --"
+
+[node name="EventLog" type="MarginContainer" parent="Panel/TabContainer"]
+layout_mode = 2
+
+[node name="EventLogText" type="RichTextLabel" parent="Panel/TabContainer/EventLog"]
+layout_mode = 2
+bbcode_enabled = true
+scroll_following = true
+text = ""
+
+[node name="Spawn" type="MarginContainer" parent="Panel/TabContainer"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/TabContainer/Spawn"]
+layout_mode = 2
+
+[node name="BtnStandard" type="Button" parent="Panel/TabContainer/Spawn/VBox"]
+layout_mode = 2
+text = "Spawn Standard"
+
+[node name="BtnHeavy" type="Button" parent="Panel/TabContainer/Spawn/VBox"]
+layout_mode = 2
+text = "Spawn Heavy"
+
+[node name="BtnFast" type="Button" parent="Panel/TabContainer/Spawn/VBox"]
+layout_mode = 2
+text = "Spawn Fast"
+
+[node name="BtnStealth" type="Button" parent="Panel/TabContainer/Spawn/VBox"]
+layout_mode = 2
+text = "Spawn Stealth"
+
+[node name="BtnArtillery" type="Button" parent="Panel/TabContainer/Spawn/VBox"]
+layout_mode = 2
+text = "Spawn Artillery"
+
+[node name="BtnAI" type="Button" parent="Panel/TabContainer/Spawn/VBox"]
+layout_mode = 2
+text = "Spawn AI"
+
+[node name="Pickups" type="ScrollContainer" parent="Panel/TabContainer"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/TabContainer/Pickups"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnNitro" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Nitro"
+
+[node name="BtnShield" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Shield"
+
+[node name="BtnDouble" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Double Cannon"
+
+[node name="BtnStealth" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Stealth"
+
+[node name="BtnSpeed" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Speed"
+
+[node name="BtnRepair" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Repair"
+
+[node name="BtnRapid" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Rapid Fire"
+
+[node name="BtnReflect" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Reflect"
+
+[node name="BtnOvercharge" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Overcharge"
+
+[node name="BtnWall" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Wall Placer"
+
+[node name="BtnEarthquake" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Earthquake"
+
+[node name="BtnMagnet" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Magnet"
+
+[node name="BtnAntigrav" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Antigrav"
+
+[node name="BtnPatins" type="Button" parent="Panel/TabContainer/Pickups/VBox"]
+layout_mode = 2
+text = "Patins"
+
+[node name="Projectiles" type="MarginContainer" parent="Panel/TabContainer"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/TabContainer/Projectiles"]
+layout_mode = 2
+
+[node name="BtnStandard" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "Standard"
+
+[node name="BtnRimshot" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "Rimshot"
+
+[node name="BtnGrenade" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "Grenade"
+
+[node name="BtnHoming" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "Homing"
+
+[node name="BtnExplosive" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "Explosive"
+
+[node name="BtnEMP" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "EMP"
+
+[node name="BtnGuided" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "Guided"
+
+[node name="BtnNapalm" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "Napalm"
+
+[node name="BtnMine" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "Mine"
+
+[node name="BtnDrone" type="Button" parent="Panel/TabContainer/Projectiles/VBox"]
+layout_mode = 2
+text = "Drone"
+
+[node name="Modes" type="MarginContainer" parent="Panel/TabContainer"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/TabContainer/Modes"]
+layout_mode = 2
+
+[node name="BtnDM" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "Deathmatch"
+
+[node name="BtnLTS" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "Last Tank Standing"
+
+[node name="BtnCTF" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "Capture The Flag"
+
+[node name="BtnKOTH" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "King of the Hill"
+
+[node name="BtnCoin" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "Coin Collect"
+
+[node name="BtnRegicide" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "Regicide"
+
+[node name="BtnHorde" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "Horde"
+
+[node name="BtnDefense" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "Defense"
+
+[node name="BtnBoss" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "Boss Rush"
+
+[node name="BtnTraitor" type="Button" parent="Panel/TabContainer/Modes/VBox"]
+layout_mode = 2
+text = "Traitor"
+
+[connection signal="pressed" from="Panel/TabContainer/Spawn/VBox/BtnStandard" to="." method="_on_spawn_standard_pressed"]
+[connection signal="pressed" from="Panel/TabContainer/Spawn/VBox/BtnHeavy" to="." method="_on_spawn_heavy_pressed"]
+[connection signal="pressed" from="Panel/TabContainer/Spawn/VBox/BtnFast" to="." method="_on_spawn_fast_pressed"]
+[connection signal="pressed" from="Panel/TabContainer/Spawn/VBox/BtnStealth" to="." method="_on_spawn_stealth_pressed"]
+[connection signal="pressed" from="Panel/TabContainer/Spawn/VBox/BtnArtillery" to="." method="_on_spawn_artillery_pressed"]
+[connection signal="pressed" from="Panel/TabContainer/Spawn/VBox/BtnAI" to="." method="_on_spawn_ai_pressed"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnNitro" to="." method="_on_pickup_nitro"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnShield" to="." method="_on_pickup_shield"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnDouble" to="." method="_on_pickup_double"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnStealth" to="." method="_on_pickup_stealth"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnSpeed" to="." method="_on_pickup_speed"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnRepair" to="." method="_on_pickup_repair"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnRapid" to="." method="_on_pickup_rapid"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnReflect" to="." method="_on_pickup_reflect"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnOvercharge" to="." method="_on_pickup_overcharge"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnWall" to="." method="_on_pickup_wall"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnEarthquake" to="." method="_on_pickup_earthquake"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnMagnet" to="." method="_on_pickup_magnet"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnAntigrav" to="." method="_on_pickup_antigrav"]
+[connection signal="pressed" from="Panel/TabContainer/Pickups/VBox/BtnPatins" to="." method="_on_pickup_patins"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnStandard" to="." method="_on_proj_standard"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnRimshot" to="." method="_on_proj_rimshot"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnGrenade" to="." method="_on_proj_grenade"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnHoming" to="." method="_on_proj_homing"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnExplosive" to="." method="_on_proj_explosive"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnEMP" to="." method="_on_proj_emp"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnGuided" to="." method="_on_proj_guided"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnNapalm" to="." method="_on_proj_napalm"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnMine" to="." method="_on_proj_mine"]
+[connection signal="pressed" from="Panel/TabContainer/Projectiles/VBox/BtnDrone" to="." method="_on_proj_drone"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnDM" to="." method="_on_mode_dm"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnLTS" to="." method="_on_mode_lts"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnCTF" to="." method="_on_mode_ctf"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnKOTH" to="." method="_on_mode_koth"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnCoin" to="." method="_on_mode_coin"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnRegicide" to="." method="_on_mode_regicide"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnHorde" to="." method="_on_mode_horde"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnDefense" to="." method="_on_mode_defense"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnBoss" to="." method="_on_mode_boss"]
+[connection signal="pressed" from="Panel/TabContainer/Modes/VBox/BtnTraitor" to="." method="_on_mode_traitor"]

@@ -1,0 +1,44 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="TankMulti"
+run/main_scene="res://scenes/ui/Lobby.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[audio]
+
+default_bus_layout="res://default_bus_layout.tres"
+
+[autoload]
+
+EventBus="*res://scripts/autoloads/EventBus.gd"
+GameManager="*res://scripts/autoloads/GameManager.gd"
+PlayerManager="*res://scripts/autoloads/PlayerManager.gd"
+MapManager="*res://scripts/autoloads/MapManager.gd"
+GameModeFactory="*res://scripts/autoloads/GameModeFactory.gd"
+SlowMoManager="*res://scripts/autoloads/SlowMoManager.gd"
+AudioManager="*res://scripts/autoloads/AudioManager.gd"
+ObjectPool="*res://scripts/autoloads/ObjectPool.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
